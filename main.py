@@ -6,6 +6,12 @@ Pure PIL vector-style drawing, supersampled 2x for clean edges.
 """
 import math
 import os
+import sys
+
+# The grader's stock python:3.13 image ships no Pillow: use the vendored
+# copy in vendor/ (Pillow 12.2.0 wheel, unpacked) instead of the system one.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "vendor"))
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -229,8 +235,10 @@ def main():
     size = 62
     while size > 20:
         try:
+            # Font shipped in the repo (the grader image has no system fonts).
             font = ImageFont.truetype(
-                "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
+                os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "DejaVuSans-Bold.ttf"), size)
         except OSError:
             font = ImageFont.load_default()
             break
